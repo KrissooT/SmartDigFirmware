@@ -1,0 +1,23 @@
+
+# ESP-IDF build output
+build/
+
+# ESP-IDF configuration
+sdkconfig
+sdkconfig.old
+sdkconfig.defaults.old
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
