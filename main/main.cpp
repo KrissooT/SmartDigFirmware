@@ -1,10 +1,12 @@
 #include "esp_log.h"
+#include "system/FirmwareInfo.h"
 
 namespace {
    static constexpr char TAG[] = "SmartDig";
 }
 
 extern "C" void app_main(void) {
-    ESP_LOGI(TAG, "SmartDigFirmware started!");
-    ESP_LOGI(TAG, "ESP32-S3 initialization complete.");
+    ESP_LOGI(TAG, "Firmware: %s", SmartDig::System::FIRMWARE_NAME);
+    ESP_LOGI(TAG, "Version: %s", SmartDig::System::FIRMWARE_VERSION);
+    ESP_LOGI(TAG, "Hardware: %s", SmartDig::System::HARDWARE_NAME);
 }
