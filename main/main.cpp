@@ -12,5 +12,7 @@ extern "C" void app_main(void) {
     ESP_LOGI(TAG, "Version: %s", SmartDig::System::FIRMWARE_VERSION);
     ESP_LOGI(TAG, "Hardware: %s", SmartDig::System::HARDWARE_NAME);
 
+    SmartDig::System::SystemManager::initialize();
+
     SmartDig::Diagnostics::Monitor::logMemoryInfo();
 }
