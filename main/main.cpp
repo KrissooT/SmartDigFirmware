@@ -1,6 +1,7 @@
 #include "esp_log.h"
 #include "FirmwareInfo.h"
 #include "Diagnostics.h"
+#include "SystemManager.h"
 
 namespace {
    static constexpr char TAG[] = "SmartDig";
