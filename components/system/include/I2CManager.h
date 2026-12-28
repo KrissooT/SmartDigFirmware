@@ -13,6 +13,8 @@ namespace SmartDig {
 
             static i2c_master_bus_handle_t getBusHandle();
 
+            static esp_err_t scanDevices();
+
         private:
             static i2c_master_bus_handle_t busHandle;
         };

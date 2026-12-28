@@ -7,6 +7,7 @@ namespace SmartDig {
 
         namespace {
             constexpr char TAG[] = "I2CManager";
+            constexpr int I2C_PROBE_TIMEOUT_MS = 50;
         }
 
         i2c_master_bus_handle_t I2CManager::busHandle = nullptr;
@@ -42,7 +43,43 @@ namespace SmartDig {
         }
 
         i2c_master_bus_handle_t I2CManager::getBusHandle() {
-        return busHandle;
+            return busHandle;
+        }
+
+        esp_err_t I2CManager::scanDevices() {
+
+            if (busHandle == nullptr) {
+                ESP_LOGE(TAG, "I2C bus is not initialized.");
+                return ESP_ERR_INVALID_STATE;
+            }
+
+            ESP_LOGI(TAG, "Starting I2C device scan...");
+
+            uint8_t foundDevices = 0;
+
+            for (uint8_t address = 0x08; address <= 0x77; ++address) {
+
+                esp_err_t result = i2c_master_probe(busHandle, address, I2C_PROBE_TIMEOUT_MS);
+
+                if (result == ESP_OK) {
+
+                    ESP_LOGI(TAG, "I2C device found at address: 0x%02X", address);
+
+                    ++foundDevices;
+                }
+                else if (result != ESP_ERR_NOT_FOUND) {
+
+                    ESP_LOGE(TAG, "I2C probe failed at 0x%02X: %s",
+                        address, esp_err_to_name(result));
+
+                    return result;
+                }
+            }
+
+            ESP_LOGI(TAG, "I2C scan completed. Found %u device(s).",
+                foundDevices);
+
+            return ESP_OK;
         }
     }
 }

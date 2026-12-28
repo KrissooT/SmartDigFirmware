@@ -14,8 +14,12 @@ namespace SmartDig {
             if (I2CManager::initialize() != ESP_OK) {
                 ESP_LOGE("SystemManager", "I2C initialization failed.");
                 return;
-            }       
+            }    
+            
+            if (I2CManager::scanDevices() != ESP_OK) {
+                ESP_LOGE("SystemManager", "I2C device scan failed.");
+                return;
+            }
         }
-
     }
 }
