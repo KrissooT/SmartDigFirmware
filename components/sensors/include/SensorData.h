@@ -24,7 +24,7 @@ namespace SmartDig
 
     struct SensorData
     {
-        SensorId id = SensorId::Chassis;
+        SensorId id;
         Quaternion orientation;
     };
 
