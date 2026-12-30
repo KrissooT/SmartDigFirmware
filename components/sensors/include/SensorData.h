@@ -8,6 +8,7 @@ namespace SmartDig
     namespace Sensor {
         enum class SensorId : uint8_t
         {
+            Unknown,
             Chassis,
             Boom,
             Arm,
@@ -25,7 +26,7 @@ namespace SmartDig
 
         struct SensorData
         {
-            SensorId id;
+            SensorId id = SensorId::Unknown;
             Quaternion orientation;
             uint64_t timestampUs = 0;
         };
