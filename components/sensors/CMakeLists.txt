@@ -1,3 +1,11 @@
 idf_component_register(
-    INCLUDE_DIRS "include"
+    SRCS
+        "drivers/bno055/BNO055Driver.cpp"
+
+    INCLUDE_DIRS
+        "include"
+        "drivers/bno055"
+
+    REQUIRES
+        esp_driver_i2c
 )

@@ -5,29 +5,31 @@
 
 namespace SmartDig
 {
-    enum class SensorId : uint8_t
-    {
-        Chassis,
-        Boom,
-        Arm,
-        Bucket
-    };
+    namespace Sensor {
+        enum class SensorId : uint8_t
+        {
+            Chassis,
+            Boom,
+            Arm,
+            Bucket
+        };
 
-    struct Quaternion
-    {
-        float w = 1.0f;
-        float x = 0.0f;
-        float y = 0.0f;
-        float z = 0.0f;
-    };
+        struct Quaternion
+        {
+            float w = 1.0f;
+            float x = 0.0f;
+            float y = 0.0f;
+            float z = 0.0f;
+        };
 
 
-    struct SensorData
-    {
-        SensorId id;
-        Quaternion orientation;
-    };
-
+        struct SensorData
+        {
+            SensorId id;
+            Quaternion orientation;
+            uint64_t timestampUs = 0;
+        };
+    }
 }
 
 #endif // !SENSOR_DATA_H
