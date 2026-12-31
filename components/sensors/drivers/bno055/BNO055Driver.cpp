@@ -1,6 +1,5 @@
 
 #include "BNO055Driver.h"
-#include "I2CManager.h"
 
 #include "esp_log.h"
 #include "esp_err.h"
@@ -24,18 +23,15 @@ namespace SmartDig {
             }
         }
 
-        bool BNO055Driver::initialize() {
+        bool BNO055Driver::initialize(i2c_master_bus_handle_t busHandle) {
 
             if (connected) {
                 ESP_LOGW(TAG, "BNO055 is already initialized.");
                 return true;
             }
 
-            i2c_master_bus_handle_t busHandle =
-                System::I2CManager::getBusHandle();
-
             if (busHandle == nullptr) {
-                ESP_LOGE(TAG, "I2C bus is not initialized.");
+                ESP_LOGE(TAG, "Cannot initialize BNO055: I2C bus handle is null.");
                 return false;
             }
 

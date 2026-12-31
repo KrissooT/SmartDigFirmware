@@ -13,7 +13,7 @@ namespace SmartDig
         class BNO055Driver
         {
         public:
-            bool initialize();
+            bool initialize(i2c_master_bus_handle_t busHandle);
             bool isConnected() const;
             bool readData(SensorData& data);
 
